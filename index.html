@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>communicationの質が上がると品質が上がり、工数も削減できるというお話</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" id="theme">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+  <style>
+    :root {
+      --jp-font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, system-ui, sans-serif;
+    }
+    .reveal { font-family: var(--jp-font); }
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: var(--jp-font); font-weight: 700; letter-spacing: .02em; text-transform: none; }
+    .reveal h1 { font-size: 1.8em; line-height: 1.3; }
+    .reveal h2 { font-size: 1.4em; color: #1a1a2e; margin-bottom: .5em; }
+    .reveal h3 { font-size: 1.12em; }
+    .reveal section { text-align: left; }
+    .reveal .slide-center { text-align: center; }
+    .reveal ul, .reveal ol { display: block; margin-left: 1.1em; }
+    .reveal li { margin: .32em 0; line-height: 1.45; }
+    .reveal li li { font-size: .92em; }
+    .reveal p { line-height: 1.5; }
+    .reveal .muted { color: #6b7280; }
+    .reveal .accent { color: #2563eb; font-weight: 700; }
+    .reveal .danger { color: #dc2626; font-weight: 700; }
+    .reveal .ok { color: #059669; font-weight: 700; }
+    .reveal .small { font-size: .85em; }
+    .reveal .tag {
+      display: inline-block; padding: .12em .6em; border-radius: 999px;
+      font-size: .55em; vertical-align: middle; margin-left: .5em; font-weight: 700;
+    }
+    .reveal .tag.bad { background: #fee2e2; color: #b91c1c; }
+    .reveal .tag.good { background: #dcfce7; color: #15803d; }
+    .reveal pre { width: 100%; box-shadow: none; font-size: .46em; margin: .3em 0; }
+    .reveal pre code { padding: 12px 16px; border-radius: 8px; max-height: none; line-height: 1.4; }
+    .reveal pre.tiny { font-size: .4em; }
+    .reveal pre.lg { font-size: .56em; }
+    .reveal .cols { display: flex; gap: 24px; align-items: flex-start; }
+    .reveal .cols > div { flex: 1; min-width: 0; }
+    .reveal .cols.v-center { align-items: center; }
+    .reveal .card {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px;
+      font-size: .82em;
+    }
+    .reveal .card + .card { margin-top: 12px; }
+    .reveal .card h3 { margin: 0 0 .35em; font-size: 1.02em; }
+    .reveal .card.bad { border-top: 5px solid #dc2626; }
+    .reveal .card.good { border-top: 5px solid #16a34a; }
+    .reveal .card.blue { border-top: 5px solid #2563eb; }
+    .reveal .card.warn { border-top: 5px solid #d97706; }
+    .reveal .card.muted-card { background: #f1f5f9; }
+    .reveal .lead { font-size: 1.18em; line-height: 1.55; }
+    .reveal .big-quote {
+      background: #f1f5f9; border-left: 6px solid #2563eb; padding: 14px 22px; border-radius: 0 10px 10px 0;
+      font-size: 1.05em; font-weight: 600; margin: .6em 0;
+    }
+    .reveal .big-quote.danger { border-left-color: #dc2626; }
+    .reveal .big-quote.ok { border-left-color: #059669; }
+    .reveal .pill {
+      display: inline-block; background: #1e293b; color: #fff; border-radius: 8px;
+      padding: 5px 12px; font-family: Menlo, Consolas, monospace; font-size: .7em; margin: 4px 6px 4px 0;
+    }
+    .reveal .pill.lite { background: #e2e8f0; color: #1e293b; }
+    .reveal .role-chip {
+      display: inline-block; font-size: .58em; font-weight: 700; letter-spacing: .12em;
+      padding: 3px 10px; border-radius: 6px; margin: 0 6px 6px 0; vertical-align: middle;
+    }
+    .reveal .role-chip.biz { background: #fef3c7; color: #b45309; }
+    .reveal .role-chip.dev { background: #dbeafe; color: #1d4ed8; }
+    .reveal .role-chip.qa  { background: #dcfce7; color: #15803d; }
+    .reveal .role-chip.cs  { background: #ede9fe; color: #6d28d9; }
+    .reveal .role-chip.mkt { background: #ffe4e6; color: #be123c; }
+    .reveal .role-chip.rev { background: #f1f5f9; color: #334155; }
+    .reveal .role-chip.future { background: #e0f2fe; color: #0369a1; }
+    .reveal .footnote { font-size: .55em; color: #94a3b8; margin-top: .8em; }
+    .reveal .toc-list { columns: 2; column-gap: 40px; font-size: .82em; }
+    .reveal .toc-list li { break-inside: avoid; margin: .28em 0; }
+    .reveal section.title-slide h1 { color: #0f172a; }
+    .reveal .kicker { font-size: .68em; letter-spacing: .22em; color: #2563eb; font-weight: 700; }
+    .reveal .num-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.5em; height: 1.5em; border-radius: 999px; background: #2563eb; color: #fff;
+      font-size: .8em; margin-right: .4em;
+    }
+    .reveal .num-badge.d { background: #dc2626; }
+    .reveal .arrow { color: #94a3b8; font-weight: 700; margin: 0 .3em; }
+    .reveal .chips-row { line-height: 2; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1. タイトル -->
+    <section class="title-slide slide-center" data-background-color="#ffffff">
+      <p class="kicker">GITHUB OPERATIONS — ISSUE / PR / DoD</p>
+      <h1>communicationの質が上がると<br>品質が上がり、工数も削減できる<br>というお話</h1>
+      <h3 class="muted">― Issue / PR / RCA / DoD / 用語定義で「認識のズレ」を潰す</h3>
+      <p class="footnote">同僚向け勉強会 / GitHub運用の話</p>
+    </section>
+
+    <!-- 2. 背景 -->
+    <section>
+      <h2>このトークの背景</h2>
+      <div class="big-quote">「実装は終わっていたのですが、認識が違っていて…」</div>
+      <p>開発現場で、本当によく聞く言葉。しかも厄介なのは、<span class="accent">技術力不足だけで起きる問題ではない</span>こと。</p>
+      <ul class="fragment">
+        <li>優秀なエンジニアがいる</li>
+        <li>レビュー文化もある</li>
+        <li>実装速度も速い</li>
+      </ul>
+      <p class="fragment">それでも、<span class="danger">なぜか手戻りが多いチーム</span>は普通に存在する。</p>
+      <p class="fragment muted">理由はシンプル。問題は「<strong>実装力</strong>」ではなく「<strong>認識のズレ</strong>」だから。</p>
+    </section>
+
+    <!-- 3. 今日話すこと -->
+    <section>
+      <h2>今日話すこと</h2>
+      <p>「コミュニケーション品質」を、実務目線で整理します。</p>
+      <ul>
+        <li><span class="num-badge">1</span> なぜコミュニケーション品質が <span class="accent">開発速度</span> に直結するのか</li>
+        <li><span class="num-badge">2</span> なぜ強いチームほど <span class="accent">Issue / PR</span> を丁寧に書くのか</li>
+        <li><span class="num-badge">3</span> なぜ <span class="accent">Definition of Done（DoD）</span> が重要なのか</li>
+        <li><span class="num-badge">4</span> なぜ <span class="accent">用語定義</span> を揃える必要があるのか</li>
+        <li><span class="num-badge">5</span> AI時代に、なぜ <span class="accent">認識合わせ</span> がさらに重要になったのか</li>
+      </ul>
+    </section>
+
+    <!-- 4. 目次 -->
+    <section>
+      <h2>目次</h2>
+      <ol class="toc-list">
+        <li>本当に工数を溶かしているもの</li>
+        <li>雑なIssueは「推測」を強いる</li>
+        <li>良いIssueは「認識合わせの土台」</li>
+        <li>不具合Issueは「再現できること」が命</li>
+        <li>「Issueを書けば伝わる」は危険</li>
+        <li>強いチームほど「途中確認」を惜しまない</li>
+        <li>良いIssueがあると「会話の質」が変わる</li>
+        <li>PRは「レビューしやすさ」まで設計する</li>
+        <li>良いPRは「チームの共通理解装置」</li>
+        <li>bug修正PRでは RCA が重要</li>
+        <li>before / after があるPRは強い</li>
+        <li>DoDが曖昧だとチームは不安定になる</li>
+        <li>用語定義を揃えないと後半で事故る</li>
+        <li>AI時代だからこそ「認識」が重要</li>
+        <li>結局、強いチームは「認識ズレ」を潰している</li>
+      </ol>
+    </section>
+
+    <!-- 5. 工数を溶かしているもの -->
+    <section>
+      <h2>本当に工数を溶かしているもの</h2>
+      <p>開発というと「コードを書くこと」が一番大変に見える。でも実際に工数を溶かしているのは、むしろこっち。</p>
+      <div class="cols">
+        <div>
+          <ul>
+            <li>認識ズレ</li>
+            <li>仕様確認</li>
+            <li>レビュー往復</li>
+            <li>QA差し戻し</li>
+          </ul>
+        </div>
+        <div>
+          <ul>
+            <li>「そういう意味ではなかった」</li>
+            <li>Businessとの期待値不一致</li>
+            <li>再実装</li>
+            <li>release直前の炎上</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fragment">つまり、ソフトウェア開発の工数の多くは <span class="danger">「不確実性」</span>。<br>そして、この不確実性は <span class="accent">コミュニケーション品質でかなり削減できる</span>。</p>
+    </section>
+
+    <!-- 6. だから丁寧に扱う -->
+    <section>
+      <h2>だから強いチームほど、丁寧に扱う</h2>
+      <p class="muted">「認識ズレによる無駄な工数」を減らすために。</p>
+      <div class="cols">
+        <div class="card blue"><h3>Issue</h3>何を・なぜ作るか</div>
+        <div class="card blue"><h3>Pull Request</h3>何を・なぜ変えたか</div>
+        <div class="card blue"><h3>Definition of Done</h3>何をもって完了か</div>
+      </div>
+      <div class="cols" style="margin-top:14px;">
+        <div class="card blue"><h3>用語定義</h3>同じ言葉＝同じ意味</div>
+        <div class="card blue"><h3>テスト観点</h3>何を確認するか</div>
+        <div class="card blue"><h3>レビュー観点</h3>どこを見るか</div>
+      </div>
+    </section>
+
+    <!-- 7. 雑なIssue -->
+    <section>
+      <h2>雑なIssueは、実装者に「推測」を強いる</h2>
+      <p>例えば、こんなIssue。</p>
+      <pre class="lg"><code class="markdown" data-trim data-noescape>
+検索UIを改善する
+
+- レイアウト修正
+- バグ対応
+      </code></pre>
+      <p>これだと、実装者はまず <span class="danger">推測</span> から始めないといけない。</p>
+      <div class="cols small">
+        <div><ul><li>何が問題なのか</li><li>誰が困っているのか</li><li>どこまで対応するのか</li></ul></div>
+        <div><ul><li>何をもって完了なのか</li><li>既存仕様への影響はあるのか</li></ul></div>
+      </div>
+      <p class="fragment muted">人間は、空白があると勝手に脳内補完する。そして、その補完はかなり高確率でズレる。</p>
+    </section>
+
+    <!-- 8. 良いIssue リード -->
+    <section class="slide-center">
+      <h2>良いIssueは、「認識合わせの土台」になっている</h2>
+      <p class="lead">強いIssueは、単なるタスク管理ではない。<br><span class="accent">「実装者が最短で正しく理解するためのドキュメント」</span> になっている。</p>
+      <p class="muted">次の3枚で、記事のサンプルをそのまま見てみる。</p>
+    </section>
+
+    <!-- 9. 良いIssue 1 -->
+    <section>
+      <h2>良いIssue 例 ①<span class="tag good">GOOD</span></h2>
+      <pre class="tiny"><code class="markdown" data-trim data-noescape>
+# Background
+営業側では価格を500万円単位で扱っているが、
+検索UIでは細かい数値入力ができてしまう。
+
+そのため、
+営業資料と検索条件にズレが発生している。
+
+# Problem
+1200万円で検索した場合、
+営業資料上は1000万円帯として扱われるが、
+検索条件は1200万円のまま保持されてしまう。
+
+# User Story
+ユーザーとして、
+営業資料と同じ粒度で価格検索したい。
+
+なぜなら、
+営業担当と同じ条件で物件を探したいから。
+      </code></pre>
+      <p class="footnote">→ なぜやるのか / 何が問題か / 誰のための機能か が冒頭で揃う</p>
+    </section>
+
+    <!-- 10. 良いIssue 2 -->
+    <section>
+      <h2>良いIssue 例 ②<span class="tag good">GOOD</span></h2>
+      <pre class="tiny"><code class="markdown" data-trim data-noescape>
+# Acceptance Criteria
+- 入力値を500万円単位へ丸める
+- 1200 → 1000
+- 1499 → 1500
+- slider操作時も適用
+- SP/PC両対応
+- URL query parameterも同様に丸め込み
+
+# Reproduction
+1. 検索画面を開く
+2. 価格に「1200」を入力
+3. 検索条件を確認
+4. 1200万円として保持される
+
+# Expected
+1000万円へ丸め込まれること
+      </code></pre>
+      <p class="footnote">→ 完了条件が数値で決まっている / 再現と期待結果が明記されている</p>
+    </section>
+
+    <!-- 11. 良いIssue 3 -->
+    <section>
+      <h2>良いIssue 例 ③<span class="tag good">GOOD</span></h2>
+      <pre class="tiny"><code class="markdown" data-trim data-noescape>
+# Possible Cause
+price normalization処理が
+manual input時のみ未適用の可能性あり
+
+# Test Cases
+- manual input
+- slider input
+- query parameter復元
+- 検索条件再表示
+- SP/PCレイアウト崩れ確認
+
+# Out of Scope
+- API変更
+- DB変更
+- 検索ロジック変更
+      </code></pre>
+      <p class="footnote">→ どこから見ればよいか / 何をテストすべきか / どこまでやるか まで揃う</p>
+    </section>
+
+    <!-- 12. これだけで明確になる -->
+    <section>
+      <h2>これだけで、かなり明確になる</h2>
+      <div class="cols">
+        <div><ul>
+          <li>なぜやるのか</li>
+          <li>何が問題なのか</li>
+          <li>どこを見れば良さそうか</li>
+        </ul></div>
+        <div><ul>
+          <li>何が完了条件なのか</li>
+          <li>どこまでやるのか</li>
+          <li>何をテストすべきか</li>
+        </ul></div>
+      </div>
+      <div class="big-quote ok">良いIssueは「実装が始まる前」に、認識のほとんどを揃えている。</div>
+    </section>
+
+    <!-- 13. 不具合Issue -->
+    <section>
+      <h2>不具合Issueで重要なのは、「再現できること」</h2>
+      <p>特に不具合対応では、この3つがかなり重要。再現方法がないIssueは、調査コストが一気に上がる。</p>
+      <div class="cols v-center">
+        <div class="card warn"><h3>再現手順</h3>どうやったら起きるか</div>
+        <div class="card warn"><h3>期待結果</h3>本当はどうなるべきか</div>
+        <div class="card warn"><h3>実際の挙動</h3>いま何が起きているか</div>
+      </div>
+      <p style="margin-top:12px;">さらに、<span class="accent">原因の目星</span> まであるとかなり強い。</p>
+      <pre><code class="markdown" data-trim data-noescape>
+# Possible Cause
+manual input側のみ normalize utilityが適用されていない可能性あり
+      </code></pre>
+      <p class="footnote">予想が外れることもある。でも「どこから見ればよいか」の初動速度が大きく変わる。Issue段階のテスト観点は、実装者自身の確認漏れ防止にも効く。</p>
+    </section>
+
+    <!-- 14. Issueを書けば伝わる は危険 -->
+    <section>
+      <h2>「Issueを書けば伝わる」は普通に危険</h2>
+      <p>どれだけ丁寧にIssueを書いても、認識ズレは普通に起きる。むしろ危険なのは——</p>
+      <div class="big-quote danger">「Issueを書いたから認識は揃っている」と思ってしまうこと。</div>
+      <p>ソフトウェア開発は複雑。これらは普通に発生する：</p>
+      <ul>
+        <li>実装して初めて見える問題</li>
+        <li>実際に触って気づくUX違和感</li>
+        <li>会話しないと分からない仕様解釈</li>
+      </ul>
+      <p class="fragment accent">重要なのは「Issueを完璧にすること」ではなく、<u>認識合わせを始めやすい状態にすること</u>。</p>
+    </section>
+
+    <!-- 15. 途中確認 -->
+    <section>
+      <h2>強いチームほど、「途中確認」を惜しまない</h2>
+      <p>優秀なチームほど、こういう動きがかなり多い。</p>
+      <ul>
+        <li>不明点をすぐ聞く</li>
+        <li>軽く同期する</li>
+        <li>実装途中で相談する</li>
+        <li>「この理解で合っていますか？」を頻繁に確認する</li>
+      </ul>
+      <p>一見、コミュニケーションコストが高そうに見える。でも実際は逆。</p>
+      <div class="big-quote ok">後半で爆発する手戻りを、序盤で潰しているだけ。</div>
+    </section>
+
+    <!-- 16. 会話の質 -->
+    <section>
+      <h2>良いIssueがあると、「会話の質」が変わる</h2>
+      <p>Issueが雑だと、会話も雑になる。前提が揃っていないから。逆に Background / Problem / Acceptance Criteria / Out of Scope / Test Cases が整理されていると——</p>
+      <div class="cols small">
+        <div class="card"><h3>こんな議論ができる</h3>
+          <ul>
+            <li>「このケースはACに含みますか？」</li>
+            <li>「Out of Scopeですが将来影響ありそうです」</li>
+            <li>「このUXの方がUser Storyに近そうです」</li>
+          </ul>
+        </div>
+      </div>
+      <div class="big-quote">良いIssueは、コミュニケーションを<u>減らす</u>ためではなく、<span class="accent">コミュニケーションの質を上げる</span>ために存在する。</div>
+    </section>
+
+    <!-- 17. PRはレビューしやすさまで -->
+    <section>
+      <h2>PRは「レビューしやすさ」まで設計されているべき</h2>
+      <p>雑なPRもかなり多い。</p>
+      <pre class="lg"><code class="markdown" data-trim data-noescape>
+バグ修正しました。
+確認お願いします。
+      </code></pre>
+      <p>これだけ粒度が粗いと、Reviewerからすると「何を？」となる。</p>
+      <div class="cols small">
+        <div><ul><li>なぜ変更したのか</li><li>どこを見れば良いのか</li></ul></div>
+        <div><ul><li>何を確認すべきか</li><li>テスト観点は何か</li></ul></div>
+      </div>
+      <p class="fragment danger">全部コードを読んで推測しないといけない。これは普通に高コスト。</p>
+    </section>
+
+    <!-- 18. 良いPRは共通理解装置 -->
+    <section class="slide-center">
+      <h2>良いPRは、「チームの共通理解装置」になっている</h2>
+      <p class="lead">強いPRは、Reviewerだけを見ていない。</p>
+      <p class="chips-row">
+        <span class="role-chip biz">BUSINESS</span>
+        <span class="role-chip qa">QA</span>
+        <span class="role-chip rev">REVIEWER</span>
+        <span class="role-chip future">将来の自分</span>
+      </p>
+      <p>全員に向けて書かれている。次の3枚で、記事のサンプルをそのまま見てみる。</p>
+    </section>
+
+    <!-- 19. 良いPR 1 -->
+    <section>
+      <h2>良いPR 例 ①<span class="tag good">GOOD</span></h2>
+      <pre class="tiny"><code class="markdown" data-trim data-noescape>
+# Summary
+価格検索入力を500万円単位へ統一
+
+# Background
+営業資料と検索条件の価格単位に差異があり、
+ユーザー混乱が発生していたため。
+
+# RCA
+
+## Root Cause
+manual input時のみ price normalization処理が適用されていなかった。
+slider側には既存実装が存在したが、input側で同じutilityを利用していなかった。
+
+## Why Not Detected
+slider操作中心で確認されており、manual inputの確認が漏れていた。
+また、price normalizationに対する unit testも存在していなかった。
+      </code></pre>
+      <p class="footnote">→ Summary で要点 / Background で動機 / RCA で「なぜ起きた・なぜ気づけなかった」</p>
+    </section>
+
+    <!-- 20. 良いPR 2 -->
+    <section>
+      <h2>良いPR 例 ②<span class="tag good">GOOD</span></h2>
+      <pre class="tiny"><code class="markdown" data-trim data-noescape>
+# Changes
+- manual input時の丸め込み追加
+- slider操作時も共通utilityへ統一
+- URL query parameter復元時にも適用
+- unit test追加
+
+# Before
+- 1200 → 1200のまま検索
+- sliderとmanual inputで挙動差異あり
+
+# After
+- 1200 → 1000へ丸め込み
+- 全入力経路で同一仕様へ統一
+
+# Main Changes
+- src/features/search/PriceFilter.tsx
+- src/utils/price.ts
+- tests/price-filter.test.ts
+      </code></pre>
+      <p class="footnote">→ 変更点 / Before・After / 主要ファイル が一目で分かる</p>
+    </section>
+
+    <!-- 21. 良いPR 3 -->
+    <section>
+      <h2>良いPR 例 ③<span class="tag good">GOOD</span></h2>
+      <pre class="tiny"><code class="markdown" data-trim data-noescape>
+# Test
+
+## Manual
+- 1200 → 1000
+- 1499 → 1500
+- slider操作確認
+- query parameter復元確認
+- SP/PC確認
+
+## Regression
+- 他検索条件との組み合わせ
+- 検索結果件数変化確認
+
+# Review Focus
+- 丸め込み仕様違和感ないか
+- 共通utility化による副作用ないか
+- 既存検索条件への影響ないか
+      </code></pre>
+      <p class="footnote">→ 何をどう確認したか / レビューで特に見てほしい場所、まで書いてある</p>
+    </section>
+
+    <!-- 22. ここまで整理されていると -->
+    <section>
+      <h2>ここまで整理されていると</h2>
+      <div class="cols">
+        <div class="card"><span class="role-chip biz">BUSINESS</span><br>変更意図を理解できる</div>
+        <div class="card"><span class="role-chip qa">QA</span><br>テスト観点を流用できる</div>
+      </div>
+      <div class="cols" style="margin-top:14px;">
+        <div class="card"><span class="role-chip rev">REVIEWER</span><br>見るべき場所が分かる</div>
+        <div class="card"><span class="role-chip future">FUTURE</span><br>将来の自分も追いやすい</div>
+      </div>
+      <div class="big-quote">PRは「マージするための作業」ではなく、「チームに残す共有知」。</div>
+    </section>
+
+    <!-- 23. RCA -->
+    <section>
+      <h2>bug修正PRでは、RCA がかなり重要</h2>
+      <p>強いチームほど、「バグを直す」だけで終わらない。RCA（Root Cause Analysis）を共有知に変える。</p>
+      <div class="cols small">
+        <div class="card warn"><h3>なぜ起きたのか</h3></div>
+        <div class="card warn"><h3>なぜ検知できなかったのか</h3></div>
+        <div class="card warn"><h3>今回の修正で何を防げるのか</h3></div>
+      </div>
+      <p style="margin-top:12px;">これがあると → <span class="ok">再発防止 / レビュー品質向上 / テスト不足の発見 / 設計負債の把握</span> につながる。</p>
+      <p class="fragment danger">逆にRCAがないと「直ったけど、なぜ起きたかは曖昧」な状態に。これは将来的な再発リスク。</p>
+    </section>
+
+    <!-- 24. before/after -->
+    <section>
+      <h2>before / after があるPRは、圧倒的に分かりやすい</h2>
+      <p>PRで特に効果が大きいのが <span class="accent">Before / After</span> を書くこと。レビュー時の認識コストがかなり下がる。</p>
+      <p>また、「テストしました」だけでは弱い。</p>
+      <div class="big-quote">「<u>何を</u>」「<u>どう確認したか</u>」まで書かれていると、かなりレビューしやすい。</div>
+      <p class="muted">少なくとも「エンジニアがどう確認すればよいか」は書いてあると助かる。</p>
+    </section>
+
+    <!-- 25. DoD -->
+    <section>
+      <h2>DoD（Definition of Done）が曖昧だと、チームは不安定になる</h2>
+      <p>「何をもって完了とするのか」をチームで揃えること。これが曖昧なチーム、かなり多い。</p>
+      <div class="cols">
+        <div class="card bad"><h3>ある人にとって</h3>
+          <p>「実装が終わったらDone」</p>
+        </div>
+        <div class="card good"><h3>別の人にとって</h3>
+          <p>review approve → QA完了 → staging反映 → Business確認 → release完了 まで含めてDone</p>
+        </div>
+      </div>
+      <p class="fragment danger" style="margin-top:14px;">→ 全員が「終わったつもり」で会話してしまう。これは危険な兆候。</p>
+    </section>
+
+    <!-- 26. 用語定義 -->
+    <section>
+      <h2>用語定義を揃えないと、後半で事故る</h2>
+      <p>地味だけど、かなり怖いやつ。例えば「<strong>公開</strong>」。この単語、チームによって意味が違うことがある。</p>
+      <div class="cols small">
+        <div class="card"><span class="role-chip biz">BUSINESS</span> ユーザーに見える</div>
+        <div class="card"><span class="role-chip dev">開発</span> DB flag ON</div>
+      </div>
+      <div class="cols small" style="margin-top:12px;">
+        <div class="card"><span class="role-chip cs">CS</span> 審査完了</div>
+        <div class="card"><span class="role-chip mkt">MARKETING</span> LP掲載済み</div>
+      </div>
+      <p style="margin-top:12px;">全員が <span class="danger">同じ単語で別の話</span> をしている。しかもこういうズレは <span class="danger">release直前で爆発</span> しやすい。</p>
+      <p class="fragment ok">→ だから強いチームほど、最初に言葉を揃える。</p>
+    </section>
+
+    <!-- 27. AI時代 -->
+    <section>
+      <h2>AIに実装を任せられる時代だからこそ、「認識」がさらに重要に</h2>
+      <p>最近は、生成AIに実装そのものをかなり任せられるようになってきた。Issue作成もPR作成も、以前よりかなり楽。</p>
+      <div class="cols small">
+        <div><ul><li>Background整理</li><li>User Story整理</li><li>Acceptance Criteria作成</li></ul></div>
+        <div><ul><li>テスト観点洗い出し</li><li>RCA整理</li><li>PR文章作成</li></ul></div>
+      </div>
+      <p>かなり高品質に出してくれる。だから——</p>
+      <div class="big-quote">「Issue書くの面倒」「PR整理が大変」は、以前ほど言い訳になりづらくなってきている。</div>
+      <p class="muted small">生成AIを使わない手はない。</p>
+    </section>
+
+    <!-- 28. AI危険 -->
+    <section>
+      <h2>ただし、認識がズレたままAIに任せると危険</h2>
+      <p>AIは実装も文章も作れる。でも「<span class="accent">何を作るべきか</span>」を決めるのは人間。認識がズレたまま指示を出すと——</p>
+      <div class="big-quote danger">ゴミが爆速で量産される。しかも、人間が雑に実装するより速い。</div>
+      <p>さらにAIは普通に嘘をつく。</p>
+      <div class="cols small">
+        <div><ul><li>存在しない仕様</li><li>実装していない変更</li><li>間違った影響範囲</li></ul></div>
+        <div><ul><li>嘘のテスト内容</li><li>存在しないfile名</li></ul></div>
+      </div>
+      <p>→ <span class="accent">ファクトチェック / 実装内容との整合性確認 / 変更file確認 / テスト内容確認</span> を人間側が必ずやる。</p>
+      <p class="fragment ok">AIは強力。でも「認識責任」まで肩代わりしてくれるわけではない。</p>
+    </section>
+
+    <!-- 29. 結局 -->
+    <section>
+      <h2>結局、強いチームは「認識ズレ」を潰している</h2>
+      <p>開発が速いチームは、コードを書く速度<u>だけ</u>が速いわけではない。</p>
+      <div class="cols small">
+        <div><ul>
+          <li>Issueが分かりやすい</li>
+          <li>PRが読みやすい</li>
+          <li>RCAが共有されている</li>
+          <li>DoDが揃っている</li>
+        </ul></div>
+        <div><ul>
+          <li>用語が統一されている</li>
+          <li>コミュニケーションが密</li>
+          <li>確認コストが低い</li>
+        </ul></div>
+      </div>
+      <p>だから、無駄な往復が少ない。結果として速い。</p>
+      <div class="big-quote ok">コミュニケーションは "ふわっとした話" ではなく、普通に開発生産性の話。</div>
+    </section>
+
+    <!-- 30. まとめ -->
+    <section class="slide-center" data-background-color="#0f172a" data-background-transition="zoom">
+      <h2 style="color:#fff;">最後に</h2>
+      <p style="color:#cbd5e1; font-size:1.12em;">ソフトウェア開発は、コードを書く仕事に見える。<br>でも実際は <span style="color:#60a5fa; font-weight:700;">「人間同士の認識を揃え続ける仕事」</span> にかなり近い。</p>
+      <p style="color:#94a3b8;">Issueを書く / PRを書く / RCAを共有する / 完了条件を揃える / 言葉を揃える / 途中で会話する</p>
+      <p style="color:#cbd5e1;">一見地味。でも、ここを丁寧にやるチームほど——</p>
+      <p style="color:#fff;"><span class="ok" style="color:#34d399;">品質が高い / 手戻りが少ない / 開発速度が安定する / 属人化しにくい / Businessとの信頼が強い</span></p>
+      <p style="color:#fff; font-size:1.15em; margin-top:.6em;">そして結局、それが一番速い。</p>
+    </section>
+
+    <!-- 31. Q&A -->
+    <section class="slide-center" data-background-color="#ffffff">
+      <h2>おわり / Q&amp;A</h2>
+      <p class="muted">議論したいポイントあればどうぞ 🙌</p>
+      <p class="footnote">PDF化したいときは <code>index.html?print-pdf</code> をブラウザで開いて印刷 → PDF保存</p>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script>
+  const deck = new Reveal({
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    width: 1280,
+    height: 760,
+    margin: 0.06,
+    pdfSeparateFragments: false,
+    pdfMaxPagesPerSlide: 1,
+    plugins: [RevealHighlight, RevealNotes]
+  });
+  deck.initialize();
+</script>
+</body>
+</html>
