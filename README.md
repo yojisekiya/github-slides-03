@@ -1,6 +1,6 @@
-# communicationの質が上がると品質が上がり、工数も削減できるというお話
+# Issue と PR で「認識のズレ」を潰す
 
-同僚向けに、GitHub の運用（Issue / Pull Request / RCA / Definition of Done / 用語定義）を丁寧にやると「認識のズレ」が減り、品質が上がって手戻り＝工数が削減できる、という話を整理した勉強会スライド。reveal.js 製・単一HTML・全31枚。Issue / PR のサンプルは実物大で掲載。
+同僚向けに、GitHub の運用（Issue / Pull Request / 図 / Definition of Done / 用語定義）を丁寧にやると「認識のズレ」が減り、品質が上がって手戻り＝工数も削減できる、という話を整理した勉強会スライド。reveal.js 製・単一HTML・全31枚。同期処理 vs イベント駆動の対比シーケンス図は Mermaid で実描画。
 
 ## スライドを見る
 
@@ -16,14 +16,14 @@
 ## 操作
 
 - 矢印キー: 移動 / `F`: フルスクリーン / `S`: スピーカービュー / `Esc`: 一覧
-- `?print-pdf` を付けて開く → ブラウザの印刷で PDF 化できる
+- `?print-pdf` を付けて開く → ブラウザの印刷で PDF 化できる（Mermaid 図も全スライドで描画される）
 
 ## 構成
 
-`index.html` 1ファイル完結（reveal.js / highlight プラグインは CDN 読み込み）。
+`index.html` 1ファイル完結（reveal.js / highlight / Mermaid は CDN 読み込み）。
 
 ## シリーズ
 
 - [github-slides-01](../github-slides-01/) — stagingからbranch切る？ mainから切る？（branch運用）
 - [github-slides-02](../github-slides-02/) — Enterprise開発: Repository分離とRelease運用
-- github-slides-03 — communicationの質が上がると品質が上がり、工数も削減できるというお話（このリポジトリ）
+- github-slides-03 — Issue と PR で「認識のズレ」を潰す（このリポジトリ）
